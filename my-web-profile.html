@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>โปรไฟล์ของฉัน</title>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Sarabun:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8a44 44 0 1 0 30 66A36 36 0 0 1 62 8Z" fill="#f6c66b"/></svg>
+  <i class="cloud" aria-hidden="true" style="left:-1.25rem;top:17rem"></i>
+  <i class="cloud" aria-hidden="true" style="right:-1.25rem;top:23rem;animation-delay:2s"></i>
+  <i class="star" aria-hidden="true" style="right:.25rem;top:-1rem">✦</i>
+  <i class="star" aria-hidden="true" style="right:3rem;top:-1.75rem;animation-delay:.8s">✧</i>
+  <i class="star" aria-hidden="true" style="left:-.5rem;top:3rem;animation-delay:0s">✦</i><i class="star" aria-hidden="true" style="right:0;top:1rem;animation-delay:1s">✦</i><i class="star" aria-hidden="true" style="right:-.75rem;top:14rem;animation-delay:2s">✦</i><i class="star" aria-hidden="true" style="left:-.75rem;top:19rem;animation-delay:1.5s">✦</i>
+  <button type="button" class="avatar" aria-label="โปรยกลีบกุหลาบ"><img src="pro.jpg"></button>
+  <h1>พัชราพร สองแกะ</h1>
+  <p class="bio">นักพัฒนาเว็บไซต์ที่ชื่นชอบการเรียนรู้สิ่งใหม่ ๆ</p>
+  <h2>ทักษะของฉัน</h2>
+  <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+  <p id="msg" aria-live="polite">ลองแตะที่รูปดูสิ</p>
+</main>
+
+<script>
+function petal(){
+  const p=document.createElement('i');p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.setProperty('--x',(Math.random()*12-6)+'rem');
+  p.style.animationDuration=11+Math.random()*7+'s';
+  p.addEventListener('animationend',()=>p.remove());
+  document.body.appendChild(p);
+}
+setInterval(()=>{if(!document.hidden)petal()},1400);
+const words=['ขอให้วันนี้ใจดีกับคุณ','พักจิบกาแฟสักแก้วนะ','ยินดีที่ได้รู้จักค่ะ'];
+let n=0;
+document.querySelector('.avatar').addEventListener('click',()=>{
+  document.getElementById('msg').textContent=words[n++%words.length];
+  for(let i=0;i<18;i++)setTimeout(petal,i*60);
+});
+</script>
+</body>
+</html>
